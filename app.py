@@ -17,8 +17,8 @@ app.url_map.redirect_defaults = False
 RESOURCES = {
     "users": {
         "id": "id_user",
-        "fields": ("nama_karyawan", "username", "role"),
-        "required": ("nama_karyawan", "username", "role"),
+        "fields": ("nama_karyawan", "username","password", "role"),
+        "required": ("nama_karyawan", "username", "password", "role"),
     },
     "pelanggan": {
         "id": "id_pelanggan",
