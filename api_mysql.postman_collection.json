@@ -61,7 +61,7 @@
         "url": "{{base_url}}/users/update/1",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nama_karyawan\": \"Andi Saputra\",\n  \"role\": \"kasir\"\n}",
+          "raw": "{\n  \"nama_karyawan\": \"Andi Saputra\",\n  \"password\": \"passwordbaru123\",\n  \"role\": \"kasir\"\n}",
           "options": {
             "raw": {
               "language": "json"

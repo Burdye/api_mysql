@@ -147,10 +147,23 @@ def read(resource):
     config = resource_config(resource)
     if config is None:
         return jsonify(message="Tabel tidak ditemukan."), 404
-    columns = ", ".join(f"`{field}`" for field in (config["id"], *config["fields"]))
+
+    fields = config["fields"]
+
+    # Sembunyikan password ketika membaca data users
+    if resource == "users":
+        fields = tuple(field for field in fields if field != "password")
+
+    columns = ", ".join(
+        f"`{field}`" for field in (config["id"], *fields)
+    )
+
     with closing(get_db().cursor(dictionary=True)) as cursor:
-        cursor.execute(f"SELECT {columns} FROM `{resource}` ORDER BY `{config['id']}` DESC")
+        cursor.execute(
+            f"SELECT {columns} FROM `{resource}` ORDER BY `{config['id']}` DESC"
+        )
         records = cursor.fetchall()
+
     return jsonify(records)
 
 
