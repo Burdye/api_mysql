@@ -36,7 +36,29 @@ API tersedia di `http://127.0.0.1:5000`. Impor `api_mysql.postman_collection.jso
 
 Untuk tabel lain, tambahkan nama tabel di depan jalur, misalnya `POST /layanan/create`, `GET /layanan/read`, `PUT /layanan/update/1`, dan `DELETE /layanan/delete/1`.
 
-Tabel yang tersedia adalah `pelanggan`, `layanan`, `transaksi`, `detail_transaksi`, `pembayaran`, `aturan_denda`, dan `denda_transaksi`. Tabel `users` disediakan dalam skema dan tidak memiliki endpoint. Buat data karyawan melalui database sebelum membuat transaksi yang merujuk ke `id_user`. ID relasi lain juga harus sudah ada. Penghapusan data yang masih dirujuk akan ditolak oleh database.
+Tabel yang tersedia adalah `users`, `pelanggan`, `layanan`, `transaksi`, `detail_transaksi`, `pembayaran`, `aturan_denda`, dan `denda_transaksi`. ID relasi harus sudah ada. Penghapusan data yang masih dirujuk akan ditolak oleh database.
+
+### API users
+
+Gunakan `POST /users/create`, `GET /users/read`, `PUT /users/update/1`, dan `DELETE /users/delete/1`. Contoh body untuk create
+
+```json
+{
+  "nama_karyawan": "Andi",
+  "username": "andi",
+  "role": "kasir"
+}
+```
+
+API ini mengelola data karyawan. Fitur login dan password belum tersedia. Kolom password pada skema baru boleh bernilai NULL.
+
+Jika database dibuat dengan skema lama yang mewajibkan password, jalankan migrasi berikut sekali dari folder ini sebelum membuat karyawan melalui API
+
+```sh
+mysql -u root -p db_laundry < migration_users_metadata.sql
+```
+
+Sesuaikan nama database dan pengguna MySQL. Migrasi mengizinkan nilai NULL pada kolom password dan mempertahankan nilai yang sudah tersimpan.
 
 ## Contoh JSON
 

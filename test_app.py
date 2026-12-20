@@ -109,6 +109,17 @@ class ApiTests(unittest.TestCase):
             result = app.json.loads(app.json.dumps([Decimal("12.50"), datetime(2026, 1, 2, 3, 4)]))
         self.assertEqual(result, ["12.50", "2026-01-02T03:04:00"])
 
+    def test_users_read_metadata(self):
+        self.db.connection.execute("ALTER TABLE users ADD COLUMN password TEXT")
+        response = self.client.post("/users/create", json={
+            "nama_karyawan": "Andi", "username": "andi", "role": "kasir"
+        })
+        self.assertEqual(response.status_code, 201)
+        self.db.connection.execute("UPDATE users SET password = ?", ("existing",))
+        row = self.client.get("/users/read").json[0]
+        self.assertEqual(row["username"], "andi")
+        self.assertNotIn("password", row)
+
 
 if __name__ == "__main__":
     unittest.main()

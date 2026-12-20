@@ -15,6 +15,11 @@ app.url_map.redirect_defaults = False
 
 # Table and column names are fixed here. Values are supplied separately to SQL.
 RESOURCES = {
+    "users": {
+        "id": "id_user",
+        "fields": ("nama_karyawan", "username", "role"),
+        "required": ("nama_karyawan", "username", "role"),
+    },
     "pelanggan": {
         "id": "id_pelanggan",
         "fields": ("nama_pelanggan", "no_hp", "alamat"),
@@ -142,8 +147,9 @@ def read(resource):
     config = resource_config(resource)
     if config is None:
         return jsonify(message="Tabel tidak ditemukan."), 404
+    columns = ", ".join(f"`{field}`" for field in (config["id"], *config["fields"]))
     with closing(get_db().cursor(dictionary=True)) as cursor:
-        cursor.execute(f"SELECT * FROM `{resource}` ORDER BY `{config['id']}` DESC")
+        cursor.execute(f"SELECT {columns} FROM `{resource}` ORDER BY `{config['id']}` DESC")
         records = cursor.fetchall()
     return jsonify(records)
 
